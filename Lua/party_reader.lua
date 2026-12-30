@@ -63,7 +63,7 @@ while true do
 
         pokemon1, pokemon2, pokemon3, pokemon4, pokemon5, pokemon6 = pokemonPartyRetriever()
 
-        local file = io.open(outputPath, "w")
+        local file, err = io.open(outputPath, "w")
         if not file then
             error("Unable to open live_data.json: " .. tostring(err))
         end
