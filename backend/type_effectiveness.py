@@ -22,3 +22,17 @@ print(calculateEffectiveness("Fire", ["Grass", "Steel"]))
 print(calculateEffectiveness("Fire", ["Grass", "Water"]))
 print(calculateEffectiveness("Fire", ["Water", "Dragon"]))
 print(calculateEffectiveness("Electric", ["Water", "Ground"]))
+
+def getWeaknesses(defendingTypes): 
+    weaknesses = {}
+
+    for attackingType in typeChart:
+        multiplier = calculateEffectiveness(attackingType, defendingTypes)
+        if multiplier > 1 :
+            weaknesses[attackingType] = multiplier
+
+    return weaknesses 
+
+print(getWeaknesses(["Fire", "Fighting"]))
+print(getWeaknesses(["Grass", "Steel"]))
+print(getWeaknesses(["Electric"]))
