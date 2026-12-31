@@ -36,3 +36,32 @@ def getWeaknesses(defendingTypes):
 print(getWeaknesses(["Fire", "Fighting"]))
 print(getWeaknesses(["Grass", "Steel"]))
 print(getWeaknesses(["Electric"]))
+
+def getResistances(defendingTypes): 
+    resistances = {}
+
+    for attackingType in typeChart:
+        multiplier = calculateEffectiveness(attackingType, defendingTypes)
+        if 0 < multiplier < 1 :
+            resistances[attackingType] = multiplier
+
+    return resistances 
+
+print(getResistances(["Fire", "Fighting"]))
+print(getResistances(["Grass", "Steel"]))
+print(getResistances(["Ghost"]))
+
+def getImmunities(defendingTypes): 
+    immunities = {}
+
+    for attackingType in typeChart:
+        multiplier = calculateEffectiveness(attackingType, defendingTypes)
+        if multiplier == 0 :
+            immunities[attackingType] = multiplier
+
+    return immunities 
+
+print(getImmunities(["Ghost"]))
+print(getImmunities(["Grass", "Steel"]))
+print(getImmunities(["Normal", "Ghost"]))
+print(getImmunities(["Fire", "Fighting"]))
