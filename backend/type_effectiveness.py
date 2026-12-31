@@ -8,4 +8,17 @@ TYPE_CHART_PATH = PROJECT_ROOT / "Lua" / "data" / "type_chart.json"
 with TYPE_CHART_PATH.open("r", encoding="utf-8") as file:
     typeChart =json.load(file)
 
-print(typeChart["Fire"].get("Fairy", 1))
+def calculateEffectiveness(attackingType, defendingTypes):
+    effectiveness = 1
+
+    for defendingType in defendingTypes:
+        multiplier = typeChart[attackingType].get(defendingType, 1)
+        effectiveness = multiplier * effectiveness
+
+    return effectiveness
+    
+print(calculateEffectiveness("Fire", ["Grass"]))
+print(calculateEffectiveness("Fire", ["Grass", "Steel"]))
+print(calculateEffectiveness("Fire", ["Grass", "Water"]))
+print(calculateEffectiveness("Fire", ["Water", "Dragon"]))
+print(calculateEffectiveness("Electric", ["Water", "Ground"]))
