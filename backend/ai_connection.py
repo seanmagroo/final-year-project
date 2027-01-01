@@ -1,4 +1,5 @@
 from openai import OpenAI
+from ai_tools import tools, executeTool
 
 def askAI(question):
 
@@ -6,9 +7,15 @@ def askAI(question):
 
     response = client.responses.create(
         model= "gpt-6-luna",
-        input= question
+        input= question,
+        tools= tools
     )
 
+    for item in response.output:
+        if item.type == "function_call":
+            toolResult = executeTool(item.name)
+            print(toolResult)
+    
     return response.output_text
 
 if __name__ == "__main__":
