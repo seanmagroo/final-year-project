@@ -10,18 +10,25 @@ with TYPE_CHART_PATH.open("r", encoding="utf-8") as file:
 
 def calculateEffectiveness(attackingType, defendingTypes):
     effectiveness = 1
+    
+    if attackingType not in typeChart:
+        raise ValueError("Invalid attacking type")
+    
+    if len(defendingTypes) < 1 or len(defendingTypes) > 2:
+        raise ValueError("Pokemon must have one or two defending types")
 
+    if len(defendingTypes) != len(set(defendingTypes)):
+        raise ValueError("Pokemon cannot have two duplicate defending types")
+
+    
     for defendingType in defendingTypes:
+        if defendingType not in typeChart:
+            raise ValueError("Invalid defending type")
+        
         multiplier = typeChart[attackingType].get(defendingType, 1)
         effectiveness = multiplier * effectiveness
 
     return effectiveness
-    
-print(calculateEffectiveness("Fire", ["Grass"]))
-print(calculateEffectiveness("Fire", ["Grass", "Steel"]))
-print(calculateEffectiveness("Fire", ["Grass", "Water"]))
-print(calculateEffectiveness("Fire", ["Water", "Dragon"]))
-print(calculateEffectiveness("Electric", ["Water", "Ground"]))
 
 def getWeaknesses(defendingTypes): 
     weaknesses = {}
@@ -33,10 +40,6 @@ def getWeaknesses(defendingTypes):
 
     return weaknesses 
 
-print(getWeaknesses(["Fire", "Fighting"]))
-print(getWeaknesses(["Grass", "Steel"]))
-print(getWeaknesses(["Electric"]))
-
 def getResistances(defendingTypes): 
     resistances = {}
 
@@ -47,10 +50,6 @@ def getResistances(defendingTypes):
 
     return resistances 
 
-print(getResistances(["Fire", "Fighting"]))
-print(getResistances(["Grass", "Steel"]))
-print(getResistances(["Ghost"]))
-
 def getImmunities(defendingTypes): 
     immunities = {}
 
@@ -60,8 +59,3 @@ def getImmunities(defendingTypes):
             immunities[attackingType] = multiplier
 
     return immunities 
-
-print(getImmunities(["Ghost"]))
-print(getImmunities(["Grass", "Steel"]))
-print(getImmunities(["Normal", "Ghost"]))
-print(getImmunities(["Fire", "Fighting"]))
