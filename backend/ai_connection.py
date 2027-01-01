@@ -1,10 +1,17 @@
 from openai import OpenAI
 
-client = OpenAI()
+def askAI(question):
 
-response = client.responses.create(
-    model="gpt-6-luna",
-    input="What are the weaknesses of a Fire and Fighting type Pokemon?"
-)
+    client = OpenAI()
 
-print(response.output_text)
+    response = client.responses.create(
+        model= "gpt-6-luna",
+        input= question
+    )
+
+    return response.output_text
+
+if __name__ == "__main__":
+
+    question = input("Ask AI assistant a question: ")
+    print(askAI(question))
