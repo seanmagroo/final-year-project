@@ -1,6 +1,7 @@
 import json
 from flask import Flask
 from pokemon_decoder import decodePokemon
+from type_effectiveness import getWeaknesses, getResistances, getImmunities
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +18,14 @@ def get_party():
     liveParty = []
 
     for pokemon in liveData["party"]:
-        liveParty.append(decodePokemon(pokemon))
+        decodedPokemon = decodePokemon(pokemon)
+
+        defendingTypes = decodedPokemon["types"]
+
+        decodedPokemon["weaknesses"] = getWeaknesses(defendingTypes)
+        decodedPokemon["resistances"] = getResistances(defendingTypes)
+        decodedPokemon["immunities"] = getImmunities(defendingTypes)
+
+        liveParty.append(decodedPokemon)
 
     return liveParty
