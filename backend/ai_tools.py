@@ -15,8 +15,24 @@ tools = [
     }
 ]
 
+def getPartySummary():
+    party = getLiveParty()
+    summary = []
+
+    fields = ["name", "types", "level", "currentHp", "maxHp", "status", "weaknesses", "resistances", "immunities"]
+    
+    for pokemon in party:
+        pokemonSummary = {}
+
+        for field in fields: 
+            pokemonSummary[field] = pokemon[field]
+
+        summary.append(pokemonSummary)
+    
+    return summary
+
 def executeTool(toolName):
     if toolName == "get_party":
-        return getLiveParty()
+        return getPartySummary()
 
     raise ValueError("Unknown tool")
