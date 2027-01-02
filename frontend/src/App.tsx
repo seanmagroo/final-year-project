@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import Chat from './Chat'
 
 type Pokemon = {
   species_Id: number
@@ -109,6 +110,7 @@ function App() {
     <div className="app">
 
       <h1>Pokémon Party Tracker</h1>
+      <Chat />
 
       {error && <p className="error">{error}</p>}
 
